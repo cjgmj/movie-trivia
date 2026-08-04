@@ -92,8 +92,11 @@ export function createUI(documentRef = document) {
       item.append(element('strong', '', question.correctAnswer));
       nodes.breakdown.append(item);
     });
+  }
+
+  function focusSummary() {
     nodes.summaryTitle.focus({ preventScroll: true });
   }
 
-  return { nodes, show, renderQuestion, renderTimer, showFeedback, renderSummary };
+  return { nodes, show, renderQuestion, renderTimer, showFeedback, renderSummary, focusSummary };
 }

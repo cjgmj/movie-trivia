@@ -27,6 +27,7 @@ function endGame() {
   if (game) game.destroy();
   ui.renderSummary(game.getState(), questions);
   ui.show('summary');
+  ui.focusSummary();
 }
 
 function scheduleNext() {

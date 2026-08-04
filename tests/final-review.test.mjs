@@ -21,15 +21,18 @@ test('main passes a non-empty movie fallback', () => {
 });
 
 test('Pages artifact includes only application paths', () => {
-  assert.match(workflowSource, /path:\s*\|[\s\S]*index\.html/);
-  assert.match(workflowSource, /index\.html/);
-  assert.match(workflowSource, /\n\s+css\s*\n/);
-  assert.match(workflowSource, /\n\s+js\s*\n/);
-  assert.match(workflowSource, /\n\s+data\s*\n/);
-  assert.match(workflowSource, /\n\s+assets\s*\n/);
+  assert.match(workflowSource, /mkdir site/);
+  assert.match(workflowSource, /cp index\.html site\//);
+  assert.match(workflowSource, /cp -r css js data assets site\//);
+  assert.match(workflowSource, /path:\s*site\b/);
+  assert.doesNotMatch(workflowSource, /path:\s*\|/);
   assert.doesNotMatch(workflowSource, /path:\s*\./);
 });
 
-test('summary rendering restores focus to the summary heading', () => {
-  assert.match(uiSource, /nodes\.summaryTitle\.focus\(\{\s*preventScroll:\s*true\s*\}\)/);
+test('summary focus runs after the summary section is shown', () => {
+  const showIndex = mainSource.indexOf("ui.show('summary')");
+  const focusIndex = mainSource.indexOf('ui.focusSummary()');
+  assert.ok(showIndex >= 0);
+  assert.ok(focusIndex > showIndex);
+  assert.match(uiSource, /function focusSummary\(\)\s*\{[\s\S]*summaryTitle\.focus\(/);
 });
