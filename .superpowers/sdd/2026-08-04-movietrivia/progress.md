@@ -8,3 +8,7 @@ Task 3 timeout fix: time-up questions now advance through playing state; regress
 Task 4: complete (offline fallback, valid Pages artifact staging, summary focus restoration)
 Final review: PASS after commit 5848c10.
 Task 5: complete (theme parity, true-false fixed order, summary cards with marks, instruction removal; 20/20 tests pass, prettier formatted)
+Task 6: complete (README documents public game URL: https://cjgmj.github.io/movie-trivia/)
+Task 7: complete (summary screen equal-height columns with internal scroll, Dark Reader fix via --surface-card variable, 20/20 tests pass)
+Task 8: complete (emoji questions use smaller emoji size matching h2 text, question card internal scroll with right padding)
+Task 9: complete (summary screen full page scroll when content overflows, removed fixed height constraints)

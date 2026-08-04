@@ -87,6 +87,10 @@ export function createUI(documentRef = document) {
             "",
           )
         : "";
+    nodes.emoji.classList.toggle(
+      "is-emoji-question",
+      question.type === "emoji",
+    );
     nodes.emoji.setAttribute(
       "aria-label",
       question.type === "emoji" ? `Emoji clue: ${nodes.emoji.textContent}` : "",

@@ -2,6 +2,18 @@
 
 Static cinema trivia game for GitHub Pages.
 
+**Play now:** https://cjgmj.github.io/movie-trivia/
+
+## Features
+
+- **Mixed question types**: Multiple choice, True/False, and emoji puzzles
+- **Three difficulties**: Easy (15s), Medium (12s), Hard (10s)
+- **Flexible length**: 5, 10, or 20 questions
+- **Offline fallback**: 260+ local emoji movie puzzles when API unavailable
+- **Theme toggle**: Dark cinema mode & light "lights on" mode
+- **Responsive**: Works on mobile, tablet, desktop
+- **Summary screen**: Question-by-question breakdown with correct/incorrect marks
+
 ## Run locally
 
 ES modules require HTTP or HTTPS; opening `index.html` with `file://` triggers browser CORS errors.
@@ -29,3 +41,19 @@ Open `http://localhost:3000/`.
 ## Deployment
 
 Push to `master`. GitHub Actions deploys `index.html`, `css/`, `js/`, `data/`, and `assets/` to GitHub Pages over HTTPS.
+
+## Development
+
+```bash
+# Run tests
+node --test
+
+# Check a JS file
+node --check js/<file>.js
+
+# Validate movie data
+node -e "const d=require('fs').readFileSync('data/movies.json','utf8'); const m=JSON.parse(d); console.log(m.length, new Set(m.map(x=>x.title)).size===m.length)"
+
+# Format code
+npx prettier --write "js/**/*.js" "css/**/*.css" "index.html" "tests/**/*.mjs" AGENTS.md
+```

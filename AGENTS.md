@@ -21,7 +21,7 @@ MovieTrivia: static cinema trivia game for GitHub Pages. Vanilla HTML, CSS, and 
 - `utils.js`: shared helpers.
 - `data/movies.json`: 260 unique emoji movie records. `MOVIE_FALLBACK` in `questions.js` supports offline play.
 - Open Trivia DB category 11 provides English questions; no API key required. `lang=es` does not provide Spanish content.
-- CSS variables use descriptive names: `--bg-deep`, `--bg-medium`, `--accent-primary`, `--accent-bright`, `--accent-gold`, `--text-primary`, `--text-muted`, `--border-subtle`.
+- CSS variables use descriptive names: `--bg-deep`, `--bg-medium`, `--accent-primary`, `--accent-bright`, `--accent-gold`, `--text-primary`, `--text-muted`, `--border-subtle`, `--surface`, `--surface-card`, `--surface-soft`.
 
 ## Gotchas
 

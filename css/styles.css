@@ -10,6 +10,7 @@
   --text-muted: #b99d92;
   --border-subtle: rgba(249, 239, 220, 0.16);
   --surface: rgba(27, 9, 11, 0.78);
+  --surface-card: rgba(27, 9, 11, 0.78);
   --surface-soft: rgba(255, 255, 255, 0.04);
 }
 * {
@@ -183,6 +184,7 @@ h1 {
   line-height: 0.88;
   padding-left: 0.15em;
   padding-right: 0.15em;
+  padding-bottom: 0.15em;
 }
 h1 em,
 h2 em {
@@ -190,7 +192,7 @@ h2 em {
 }
 .lead {
   max-width: 490px;
-  margin: clamp(32px, 8vw, 56px) 0 48px;
+  margin: 24px 0 48px;
   color: var(--text-muted);
   font-size: 1.05rem;
   line-height: 1.7;
@@ -200,7 +202,7 @@ h2 em {
   padding: 30px;
   border: 1px solid var(--border-subtle);
   border-radius: 4px;
-  background: rgba(27, 9, 11, 0.78);
+  background: var(--surface-card);
   box-shadow: 0 24px 80px rgba(0, 0, 0, 0.25);
 }
 .setup-section {
@@ -340,6 +342,9 @@ h2 em {
   font-size: clamp(3.5rem, 10vw, 7rem);
   letter-spacing: 0.12em;
 }
+.emoji-prompt.is-emoji-question {
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+}
 .question-copy {
   max-width: 620px;
   margin: 28px auto 0;
@@ -457,6 +462,7 @@ h2 em {
 .summary-actions {
   display: flex;
   gap: 12px;
+  justify-content: center;
   align-items: center;
   margin: 30px auto 0;
 }
@@ -512,7 +518,7 @@ h2 em {
     font-size: clamp(3rem, 16vw, 6rem);
   }
   .lead {
-    margin: 25px 0 35px;
+    margin: 24px 0 35px;
     font-size: 0.95rem;
   }
   .setup-card {
@@ -551,7 +557,7 @@ main {
 }
 .setup-card {
   padding: 24px;
-  background: var(--surface);
+  background: var(--surface-card);
 }
 .site-footer {
   flex: 0 0 auto;
@@ -593,7 +599,7 @@ main {
     margin-bottom: 14px;
   }
   .lead {
-    margin: 18px 0 26px;
+    margin: 14px 0 26px;
   }
   .setup-section + .setup-section {
     margin-top: 18px;
@@ -636,7 +642,8 @@ main {
 }
 .screen-game .question-card {
   max-height: calc(100% - 90px);
-  overflow: hidden;
+  overflow-y: auto;
+  padding-right: 12px;
 }
 @media (max-width: 768px) {
   .start-layout {
@@ -704,6 +711,9 @@ main {
     margin: 14px 0 8px;
     font-size: clamp(2.5rem, 12vw, 4rem);
   }
+  .emoji-prompt.is-emoji-question {
+    font-size: clamp(1.5rem, 6vw, 2.4rem);
+  }
   .question-card h2 {
     font-size: clamp(1.5rem, 6vw, 2.4rem);
   }
@@ -723,7 +733,7 @@ main {
     font-size: clamp(3rem, 8vw, 5.5rem);
   }
   .start-intro .lead {
-    margin: 12px 0 16px;
+    margin: 8px 0 16px;
   }
   .setup-card {
     padding: 16px;
@@ -799,6 +809,9 @@ main {
     margin: 6px 0;
     font-size: 2.2rem;
   }
+  .screen-game .emoji-prompt.is-emoji-question {
+    font-size: 1.3rem;
+  }
   .screen-game .question-card h2 {
     font-size: 1.3rem;
   }
@@ -832,22 +845,29 @@ main > .spotlight {
   grid-template-columns: minmax(0, 1fr) minmax(320px, 420px);
   align-items: start;
   gap: clamp(32px, 6vw, 96px);
-  height: 100%;
 }
 .summary-intro,
 .summary-details {
   min-width: 0;
 }
-.summary-details {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
 .summary-breakdown {
-  flex: 1;
-  min-width: 0;
-  overflow-y: auto;
-  max-height: 100%;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent-gold) var(--surface-soft);
+}
+.summary-breakdown::-webkit-scrollbar {
+  width: 6px;
+}
+.summary-breakdown::-webkit-scrollbar-track {
+  background: var(--surface-soft);
+  border-radius: 3px;
+}
+.summary-breakdown::-webkit-scrollbar-thumb {
+  background: var(--accent-gold);
+  border-radius: 3px;
+  border: 1.5px solid var(--surface-soft);
+}
+.summary-breakdown::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-bright);
 }
 .screen-summary {
   max-width: none;
@@ -861,12 +881,12 @@ main > .spotlight {
   min-width: 0;
 }
 .breakdown-card {
-  padding: 20px;
+  padding: 12px;
   border-radius: 6px;
-  margin: 12px 0;
+  margin: 8px 0;
   border: 1px solid var(--border-subtle);
-  background: var(--surface);
-  font-size: 1.15rem;
+  background: var(--surface-card);
+  font-size: 0.9rem;
   line-height: 1.6;
 }
 .breakdown-card.is-correct {
@@ -878,16 +898,16 @@ main > .spotlight {
   background: rgba(255, 107, 107, 0.12);
 }
 .breakdown-question {
-  margin-bottom: 12px;
+  margin-bottom: 8px;
   color: var(--text-primary);
   font-weight: 500;
-  font-size: 1.25rem;
+  font-size: 1rem;
   line-height: 1.5;
 }
 .breakdown-answers {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 .breakdown-answer {
   display: flex;
@@ -896,7 +916,7 @@ main > .spotlight {
 }
 .breakdown-mark {
   font-weight: 700;
-  font-size: 1.2em;
+  font-size: 1em;
   flex-shrink: 0;
   margin-top: 2px;
 }
@@ -908,19 +928,24 @@ main > .spotlight {
 }
 .breakdown-answer-text {
   color: var(--text-muted);
-  line-height: 1.5;
+  line-height: 1.4;
 }
 @media (max-width: 768px) {
   .summary-layout {
     grid-template-columns: 1fr;
     gap: 20px;
+    height: auto;
+    overflow: visible;
   }
   .summary-details {
     gap: 12px;
+    height: auto;
   }
   .summary-breakdown {
-    max-height: 40vh;
-    overflow-y: auto;
+    overflow-y: visible;
+  }
+  .summary-intro {
+    overflow-y: visible;
   }
   .screen-summary .eyebrow {
     justify-content: center;
@@ -928,24 +953,42 @@ main > .spotlight {
   .screen-summary {
     text-align: center;
   }
+  .summary-intro h2 {
+    font-size: clamp(2.5rem, 10vw, 4rem);
+  }
+  .score-card {
+    padding: 20px;
+    gap: 8px;
+  }
+  .score-card strong {
+    font-size: 3.5rem;
+  }
+  .summary-copy {
+    font-size: 0.9rem;
+    margin: 16px 0 20px;
+  }
+  .summary-actions {
+    margin: 20px auto 0;
+  }
 }
 
 [data-theme="light"] {
-  --bg-deep: #fff1ed;
-  --bg-medium: #ffe0d8;
+  --bg-deep: #fff0eb;
+  --bg-medium: #ffe4dc;
   --accent-primary: #8f1d28;
   --accent-bright: #c83b42;
   --accent-gold: #e8b85a;
-  --text-primary: #2a0a0a;
-  --text-muted: #8b3a3a;
+  --text-primary: #1a0a0a;
+  --text-muted: #6b2a2a;
   --border-subtle: rgba(143, 29, 40, 0.22);
-  --surface: rgba(255, 255, 255, 0.95);
-  --surface-soft: rgba(143, 29, 40, 0.1);
+  --surface: rgba(255, 255, 255, 0.98);
+  --surface-card: rgba(255, 255, 255, 0.98);
+  --surface-soft: rgba(143, 29, 40, 0.08);
 }
 [data-theme="light"] .site-shell {
   background: radial-gradient(
     circle at 50% -20%,
-    #fff1ed 0,
+    #fff0eb 0,
     var(--bg-medium) 42%,
     var(--bg-deep) 100%
   );
@@ -953,7 +996,7 @@ main > .spotlight {
 [data-theme="light"] .spotlight {
   background: radial-gradient(
     ellipse,
-    rgba(143, 29, 40, 0.15),
+    rgba(143, 29, 40, 0.12),
     transparent 68%
   );
 }

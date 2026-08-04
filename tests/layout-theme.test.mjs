@@ -74,9 +74,9 @@ test("theme toggle is exposed and light theme represents lit cinema", () => {
   assert.match(mainSource, /catch/);
   assert.match(
     cssSource,
-    /\[data-theme="light"\][^{]*\{[^}]*--bg-deep:\s*#fff1ed/s,
+    /\[data-theme="light"\][^{]*\{[^}]*--bg-deep:\s*#fff0eb/s,
   );
-  assert.match(cssSource, /\[data-theme="light"\] \.site-shell[^}]*#fff1ed/s);
+  assert.match(cssSource, /\[data-theme="light"\] \.site-shell[^}]*#fff0eb/s);
 });
 
 test("question prompts use large question text and small instruction text", () => {
@@ -102,9 +102,17 @@ test("summary screen has responsive two-column structure", () => {
     cssSource,
     /@media \(max-width:\s*768px\)[\s\S]*\.summary-layout/,
   );
+  assert.doesNotMatch(
+    cssSource,
+    /\.summary-breakdown\s*\{[^}]*flex:\s*1[^}]*overflow-y:\s*auto/s,
+  );
+  assert.doesNotMatch(
+    cssSource,
+    /\.summary-details\s*\{[^}]*height:\s*100%[^}]*display:\s*flex[^}]*flex-direction:\s*column/s,
+  );
   assert.match(
     cssSource,
-    /\.summary-breakdown\s*\{[^}]*max-height:[^}]*overflow-y:\s*auto/s,
+    /\.summary-breakdown\s*\{[^}]*scrollbar-width:\s*thin/s,
   );
 });
 
@@ -135,11 +143,11 @@ test("light theme uses red cinema palette (no beige)", () => {
   );
   assert.match(
     cssSource,
-    /\[data-theme="light"\]\s*\{[^}]*--bg-deep:\s*#fff1ed/,
+    /\[data-theme="light"\]\s*\{[^}]*--bg-deep:\s*#fff0eb/,
   );
   assert.match(
     cssSource,
-    /\[data-theme="light"\]\s*\{[^}]*--bg-medium:\s*#ffe0d8/,
+    /\[data-theme="light"\]\s*\{[^}]*--bg-medium:\s*#ffe4dc/,
   );
 });
 
@@ -173,11 +181,11 @@ test("light theme uses red palette (--accent-gold is red)", () => {
   );
   assert.match(
     cssSource,
-    /\[data-theme="light"\]\s*\{[^}]*--bg-deep:\s*#fff1ed/,
+    /\[data-theme="light"\]\s*\{[^}]*--bg-deep:\s*#fff0eb/,
   );
   assert.match(
     cssSource,
-    /\[data-theme="light"\]\s*\{[^}]*--bg-medium:\s*#ffe0d8/,
+    /\[data-theme="light"\]\s*\{[^}]*--bg-medium:\s*#ffe4dc/,
   );
 });
 
