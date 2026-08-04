@@ -181,7 +181,8 @@ h1 {
   max-width: 700px;
   font-size: clamp(4rem, 10vw, 8.5rem);
   line-height: 0.88;
-  text-indent: 0.15em;
+  padding-left: 0.15em;
+  padding-right: 0.15em;
 }
 h1 em,
 h2 em {
@@ -189,7 +190,7 @@ h2 em {
 }
 .lead {
   max-width: 490px;
-  margin: 64px 0 48px;
+  margin: clamp(32px, 8vw, 56px) 0 48px;
   color: var(--text-muted);
   font-size: 1.05rem;
   line-height: 1.7;
@@ -930,21 +931,21 @@ main > .spotlight {
 }
 
 [data-theme="light"] {
-  --bg-deep: #fef0ed;
-  --bg-medium: #fce8e4;
+  --bg-deep: #fff1ed;
+  --bg-medium: #ffe0d8;
   --accent-primary: #8f1d28;
   --accent-bright: #c83b42;
   --accent-gold: #e8b85a;
-  --text-primary: #3d1a18;
-  --text-muted: #8b5a55;
-  --border-subtle: rgba(143, 29, 40, 0.18);
+  --text-primary: #2a0a0a;
+  --text-muted: #8b3a3a;
+  --border-subtle: rgba(143, 29, 40, 0.22);
   --surface: rgba(255, 255, 255, 0.95);
-  --surface-soft: rgba(232, 184, 90, 0.1);
+  --surface-soft: rgba(143, 29, 40, 0.1);
 }
 [data-theme="light"] .site-shell {
   background: radial-gradient(
     circle at 50% -20%,
-    #fef0ed 0,
+    #fff1ed 0,
     var(--bg-medium) 42%,
     var(--bg-deep) 100%
   );
@@ -952,7 +953,7 @@ main > .spotlight {
 [data-theme="light"] .spotlight {
   background: radial-gradient(
     ellipse,
-    rgba(143, 29, 40, 0.12),
+    rgba(143, 29, 40, 0.15),
     transparent 68%
   );
 }
