@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="MovieTrivia is a fast, playful cinema emoji quiz.">
+    <title>MovieTrivia | Lights, Camera, Guess!</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/styles.css">
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="site-header">
+        <a class="brand" href="./" aria-label="MovieTrivia home">
+          <span class="brand-mark" aria-hidden="true">✦</span>
+          <span><strong>Movie</strong>Trivia</span>
+        </a>
+        <span class="header-ticket" aria-hidden="true">EST. 2026</span>
+      </header>
+
+      <main>
+        <section class="screen screen-start" aria-labelledby="welcome-title">
+          <div class="spotlight" aria-hidden="true"></div>
+          <div class="eyebrow"><span></span> The house lights are dimming</div>
+          <h1 id="welcome-title">Lights, camera,<br><em>guess!</em></h1>
+          <p class="lead">Put your movie memory to the test. Decode the emojis, beat the clock, and take your seat in the hall of fame.</p>
+
+          <form class="setup-card" action="#game" method="get">
+            <div class="setup-section">
+              <div class="section-label">01 <span>Choose your difficulty</span></div>
+              <div class="option-grid option-grid-three">
+                <label class="option-card">
+                  <input type="radio" name="difficulty" value="easy" checked>
+                  <span class="option-content"><b>Easy</b><small>15 sec / question</small></span>
+                  <span class="option-check" aria-hidden="true">✓</span>
+                </label>
+                <label class="option-card">
+                  <input type="radio" name="difficulty" value="medium">
+                  <span class="option-content"><b>Medium</b><small>12 sec / question</small></span>
+                  <span class="option-check" aria-hidden="true">✓</span>
+                </label>
+                <label class="option-card">
+                  <input type="radio" name="difficulty" value="hard">
+                  <span class="option-content"><b>Hard</b><small>10 sec / question</small></span>
+                  <span class="option-check" aria-hidden="true">✓</span>
+                </label>
+              </div>
+            </div>
+            <div class="setup-section">
+              <div class="section-label">02 <span>Pick your screening</span></div>
+              <div class="option-grid option-grid-three">
+                <label class="option-card compact"><input type="radio" name="count" value="5" checked><span class="option-content"><b>Quickie</b><small>5 questions</small></span><span class="option-check" aria-hidden="true">✓</span></label>
+                <label class="option-card compact"><input type="radio" name="count" value="10"><span class="option-content"><b>Feature</b><small>10 questions</small></span><span class="option-check" aria-hidden="true">✓</span></label>
+                <label class="option-card compact"><input type="radio" name="count" value="20"><span class="option-content"><b>Marathon</b><small>20 questions</small></span><span class="option-check" aria-hidden="true">✓</span></label>
+              </div>
+            </div>
+            <button class="primary-button" type="submit">Start the show <span aria-hidden="true">→</span></button>
+          </form>
+        </section>
+
+        <section class="screen screen-game" id="game" aria-labelledby="question-title">
+          <div class="game-topline"><span>ROUND 01 / 05</span><span class="timer">00:15</span></div>
+          <div class="progress-track"><span style="width: 20%"></span></div>
+          <div class="question-card">
+            <span class="question-kicker">Name that movie</span>
+            <div class="emoji-prompt" aria-label="Movie emoji clue">🦁 👑</div>
+            <h2 id="question-title">Which movie is hiding behind these clues?</h2>
+            <div class="answer-grid"><button type="button">The Lion King</button><button type="button">Gladiator</button><button type="button">The Jungle Book</button><button type="button">Black Panther</button></div>
+          </div>
+        </section>
+
+        <section class="screen screen-summary" aria-labelledby="summary-title">
+          <div class="eyebrow"><span></span> Credits roll</div>
+          <h2 id="summary-title">What a <em>performance.</em></h2>
+          <div class="score-card"><span class="score-label">Your final score</span><strong>04 <small>/ 05</small></strong><span class="score-stars">★ ★ ★ ★ ☆</span></div>
+          <p class="summary-copy">You have the instincts of a true cinephile. The lobby is still open if you want an encore.</p>
+          <button class="primary-button" type="button">Play again <span aria-hidden="true">↗</span></button>
+        </section>
+      </main>
+
+      <footer class="site-footer"><span>MovieTrivia</span><span>Made for movie people</span><span aria-hidden="true">✦</span></footer>
+    </div>
+  </body>
+</html>
