@@ -1,5 +1,5 @@
 import { loadQuestionSources } from './api.js';
-import { createQuestions } from './questions.js';
+import { createQuestions, MOVIE_FALLBACK } from './questions.js';
 import { createGame } from './game.js';
 import { createUI } from './ui.js';
 
@@ -54,7 +54,7 @@ async function startGame(event) {
   settings = readSettings();
   try {
     if (game) game.destroy();
-    const sources = await loadQuestionSources({ movieFallback: [] });
+    const sources = await loadQuestionSources({ movieFallback: MOVIE_FALLBACK });
     questions = createQuestions({ ...sources, ...settings });
     if (!questions.length) return;
     game = createGame({ questions, difficulty: settings.difficulty });

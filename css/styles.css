@@ -3,7 +3,7 @@
 :root { --ink: #160a0b; --deep-red: #22090d; --red: #8f1d28; --bright-red: #c83b42; --gold: #e8b85a; --cream: #f9efdc; --muted: #b99d92; --line: rgba(249, 239, 220, .16); }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; min-width: 320px; color: var(--cream); background: var(--ink); font-family: 'DM Sans', sans-serif; }
+body { margin: 0; min-width: 320px; color: var(--cream); background: var(--ink); font-family: 'DM Sans', Arial, sans-serif; }
 button, input { font: inherit; }
 button { cursor: pointer; }
 .site-shell { min-height: 100vh; overflow: hidden; background: radial-gradient(circle at 50% -20%, #6c1821 0, var(--deep-red) 30%, var(--ink) 78%); }

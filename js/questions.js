@@ -3,6 +3,30 @@ import { decodeHtmlEntities, shuffle, unique } from './utils.js';
 const QUESTION_TYPES = ['multiple', 'true-false', 'emoji'];
 const DIFFICULTIES = new Set(['easy', 'medium', 'hard']);
 
+// Keep offline play independent from the data fetch while avoiding a second full catalog.
+const MOVIE_FALLBACK = [
+  ['The Godfather', '🤵 🍝 🔫'],
+  ['The Shawshank Redemption', '🔒 🪨 🕊️'],
+  ['The Dark Knight', '🦇 🃏 🌃'],
+  ['Pulp Fiction', '💼 🍔 🔫'],
+  ['Forrest Gump', '🏃 🍫 🪶'],
+  ['Inception', '💭 🌀 🛏️'],
+  ['The Matrix', '💊 🕶️ 💻'],
+  ['Goodfellas', '🍷 🤵 💰'],
+  ['Interstellar', '🚀 🌌 ⏳'],
+  ['The Lord of the Rings: The Fellowship of the Ring', '💍 🧙‍♂️ 🌋'],
+  ['The Lord of the Rings: The Two Towers', '💍 🏰 ⚔️'],
+  ['The Lord of the Rings: The Return of the King', '💍 👑 🦅'],
+  ['Star Wars: A New Hope', '⭐ 🚀 ⚔️'],
+  ['The Empire Strikes Back', '❄️ 🤖 ⚔️'],
+  ['Return of the Jedi', '🌲 🪐 🐻'],
+  ['The Lion King', '🦁 👑 🌅'],
+  ['Toy Story', '🤠 🚀 🧸'],
+  ['Finding Nemo', '🐠 🔍 🌊'],
+  ['Up', '🎈 🏠 ☁️'],
+  ['WALL-E', '🤖 🌱 🚀']
+].map(([title, emojis]) => ({ title, emojis }));
+
 function makeQuestion(type, question, options, correctAnswer, difficulty, random) {
   const cleanOptions = unique(options.map(decodeHtmlEntities));
   const cleanCorrectAnswer = decodeHtmlEntities(correctAnswer);
@@ -92,4 +116,4 @@ export function createQuestions({ triviaQuestions = [], movies = [], count = 5, 
   return shuffle(selected, random);
 }
 
-export { DIFFICULTIES, QUESTION_TYPES };
+export { DIFFICULTIES, MOVIE_FALLBACK, QUESTION_TYPES };

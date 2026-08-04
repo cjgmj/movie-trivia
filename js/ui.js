@@ -26,6 +26,7 @@ export function createUI(documentRef = document) {
     feedback: documentRef.querySelector('#answer-feedback'),
     score: documentRef.querySelector('#score-value'),
     stars: documentRef.querySelector('#score-stars'),
+    summaryTitle: documentRef.querySelector('#summary-title'),
     summaryCopy: documentRef.querySelector('#summary-copy'),
     breakdown: documentRef.querySelector('#summary-breakdown'),
     replay: documentRef.querySelector('#replay-button'),
@@ -91,6 +92,7 @@ export function createUI(documentRef = document) {
       item.append(element('strong', '', question.correctAnswer));
       nodes.breakdown.append(item);
     });
+    nodes.summaryTitle.focus({ preventScroll: true });
   }
 
   return { nodes, show, renderQuestion, renderTimer, showFeedback, renderSummary };
