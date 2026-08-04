@@ -31,12 +31,13 @@ export class Game {
   }
 
   nextQuestion() {
-    if (this.state.status !== 'playing' || !this.state.answered) return false;
+    if (!['playing', 'time-up'].includes(this.state.status) || !this.state.answered) return false;
     if (this.state.currentIndex >= this.questions.length - 1) {
       this.state.status = 'complete';
       return false;
     }
     this.state.currentIndex += 1;
+    this.state.status = 'playing';
     this.state.timeLeft = this.timeLimit;
     this.state.answered = false;
     this.startTimer();

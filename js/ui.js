@@ -58,6 +58,7 @@ export function createUI(documentRef = document) {
       button.dataset.answer = option;
       nodes.answers.append(button);
     });
+    nodes.title.focus({ preventScroll: true });
   }
 
   function renderTimer(seconds) {
