@@ -74,9 +74,9 @@ test("theme toggle is exposed and light theme represents lit cinema", () => {
   assert.match(mainSource, /catch/);
   assert.match(
     cssSource,
-    /\[data-theme="light"\][^{]*\{[^}]*--bg-deep:\s*#f5e6e8/s,
+    /\[data-theme="light"\][^{]*\{[^}]*--bg-deep:\s*#fef0ed/s,
   );
-  assert.match(cssSource, /\[data-theme="light"\] \.site-shell[^}]*#f5e6e8/s);
+  assert.match(cssSource, /\[data-theme="light"\] \.site-shell[^}]*#fef0ed/s);
 });
 
 test("question prompts use large question text and small instruction text", () => {
@@ -135,11 +135,11 @@ test("light theme uses red cinema palette (no beige)", () => {
   );
   assert.match(
     cssSource,
-    /\[data-theme="light"\]\s*\{[^}]*--bg-deep:\s*#f5e6e8/,
+    /\[data-theme="light"\]\s*\{[^}]*--bg-deep:\s*#fef0ed/,
   );
   assert.match(
     cssSource,
-    /\[data-theme="light"\]\s*\{[^}]*--bg-medium:\s*#e8c5c9/,
+    /\[data-theme="light"\]\s*\{[^}]*--bg-medium:\s*#fce8e4/,
   );
 });
 
@@ -165,11 +165,19 @@ test("question text smaller than answer text", () => {
 test("light theme uses red palette (--accent-gold is red)", () => {
   assert.match(
     cssSource,
-    /\[data-theme="light"\]\s*\{[^}]*--accent-gold:\s*#c83b42/,
+    /\[data-theme="light"\]\s*\{[^}]*--accent-gold:\s*#e8b85a/,
   );
   assert.doesNotMatch(
     cssSource,
     /\[data-theme="light"\]\s*\{[^}]*--accent-gold:\s*#a86217/,
+  );
+  assert.match(
+    cssSource,
+    /\[data-theme="light"\]\s*\{[^}]*--bg-deep:\s*#fef0ed/,
+  );
+  assert.match(
+    cssSource,
+    /\[data-theme="light"\]\s*\{[^}]*--bg-medium:\s*#fce8e4/,
   );
 });
 

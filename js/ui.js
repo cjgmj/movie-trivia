@@ -1,7 +1,19 @@
-function element(tag, className, text) {
+function element(tag, className, textOrChildren) {
   const node = document.createElement(tag);
   if (className) node.className = className;
-  if (text !== undefined) node.textContent = text;
+  if (typeof textOrChildren === "string") {
+    node.textContent = textOrChildren;
+  } else if (Array.isArray(textOrChildren)) {
+    for (const child of textOrChildren) {
+      if (typeof child === "string") {
+        node.appendChild(document.createTextNode(child));
+      } else if (child instanceof Node) {
+        node.appendChild(child);
+      }
+    }
+  } else if (textOrChildren instanceof Node) {
+    node.appendChild(textOrChildren);
+  }
   return node;
 }
 
@@ -158,27 +170,23 @@ export function createUI(documentRef = document) {
         element(
           "div",
           "breakdown-question",
-          `${String(index + 1).padStart(2, "0")} ${typeLabel}: ${truncate(questionText)}`,
+          `${String(index + 1).padStart(2, "0")} ${typeLabel}: ${questionText}`,
         ),
       );
       const answersDiv = element("div", "breakdown-answers");
       if (!isCorrect && userAnswer !== undefined) {
         answersDiv.append(
-          element(
-            "div",
-            "breakdown-answer",
+          element("div", "breakdown-answer", [
             element("span", "breakdown-mark wrong", "✗"),
-            element("span", "", userAnswer),
-          ),
+            element("span", "", `Your answer: ${userAnswer}`),
+          ]),
         );
       }
       answersDiv.append(
-        element(
-          "div",
-          "breakdown-answer",
+        element("div", "breakdown-answer", [
           element("span", "breakdown-mark correct", "✓"),
-          element("span", "", question.correctAnswer),
-        ),
+          element("span", "", `Correct: ${question.correctAnswer}`),
+        ]),
       );
       card.append(answersDiv);
       nodes.breakdown.append(card);
