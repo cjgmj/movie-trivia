@@ -19,13 +19,13 @@
       </header>
 
       <main>
-        <section class="screen screen-start" aria-labelledby="welcome-title">
+        <section class="screen screen-start" id="start-screen" aria-labelledby="welcome-title">
           <div class="spotlight" aria-hidden="true"></div>
           <div class="eyebrow"><span></span> The house lights are dimming</div>
           <h1 id="welcome-title">Lights, camera,<br><em>guess!</em></h1>
           <p class="lead">Put your movie memory to the test. Decode the emojis, beat the clock, and take your seat in the hall of fame.</p>
 
-          <form class="setup-card" action="#game" method="get">
+          <form class="setup-card" id="setup-form">
             <fieldset class="setup-section">
               <legend class="section-label">01 <span>Choose your difficulty</span></legend>
               <div class="option-grid option-grid-three">
@@ -58,27 +58,31 @@
           </form>
         </section>
 
-        <section class="screen screen-game" id="game" aria-labelledby="question-title">
-          <div class="game-topline"><span>ROUND 01 / 05</span><span class="timer">00:15</span></div>
-          <div class="progress-track"><span style="width: 20%"></span></div>
+        <section class="screen screen-game" id="game-screen" aria-labelledby="question-title" hidden>
+          <div class="game-topline"><span id="round-label">ROUND 01 / 05</span><span class="timer" id="timer" role="timer" aria-live="polite">00:15</span></div>
+          <div class="progress-track" aria-hidden="true"><span id="progress-bar"></span></div>
           <div class="question-card">
-            <span class="question-kicker">Name that movie</span>
-            <div class="emoji-prompt" role="img" aria-label="Movie clue: lion and crown">🦁 👑</div>
+            <span class="question-kicker" id="question-kicker">Name that movie</span>
+            <div class="emoji-prompt" id="emoji-prompt" role="img"></div>
+            <p class="question-copy" id="question-copy"></p>
             <h2 id="question-title">Which movie is hiding behind these clues?</h2>
-            <div class="answer-grid"><button type="button">The Lion King</button><button type="button">Gladiator</button><button type="button">The Jungle Book</button><button type="button">Black Panther</button></div>
+            <div class="answer-grid" id="answer-grid" role="group" aria-label="Answer choices"></div>
+            <p class="answer-feedback" id="answer-feedback" aria-live="assertive"></p>
           </div>
         </section>
 
-        <section class="screen screen-summary" aria-labelledby="summary-title">
+        <section class="screen screen-summary" id="summary-screen" aria-labelledby="summary-title" hidden>
           <div class="eyebrow"><span></span> Credits roll</div>
           <h2 id="summary-title">What a <em>performance.</em></h2>
-          <div class="score-card"><span class="score-label">Your final score</span><strong>04 <small>/ 05</small></strong><span class="score-stars">★ ★ ★ ★ ☆</span></div>
-          <p class="summary-copy">You have the instincts of a true cinephile. The lobby is still open if you want an encore.</p>
-          <button class="primary-button" type="button">Play again <span aria-hidden="true">↗</span></button>
+          <div class="score-card"><span class="score-label">Your final score</span><strong id="score-value"></strong><span class="score-stars" id="score-stars" aria-label="Score rating"></span></div>
+          <p class="summary-copy" id="summary-copy"></p>
+          <div class="summary-breakdown" id="summary-breakdown"></div>
+          <div class="summary-actions"><button class="primary-button" id="replay-button" type="button">Play again <span aria-hidden="true">↗</span></button><button class="secondary-button" id="settings-button" type="button">Change settings</button></div>
         </section>
       </main>
 
       <footer class="site-footer"><span>MovieTrivia</span><span>Made for movie people</span><span aria-hidden="true">✦</span></footer>
     </div>
+    <script type="module" src="js/main.js"></script>
   </body>
 </html>
