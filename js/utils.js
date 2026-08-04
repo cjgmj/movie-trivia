@@ -1,14 +1,17 @@
 const HTML_ENTITIES = {
-  '&amp;': '&',
-  '&apos;': "'",
-  '&gt;': '>',
-  '&lt;': '<',
-  '&quot;': '"',
-  '&#039;': "'"
+  "&amp;": "&",
+  "&apos;": "'",
+  "&gt;": ">",
+  "&lt;": "<",
+  "&quot;": '"',
+  "&#039;": "'",
 };
 
 export function decodeHtmlEntities(value) {
-  return String(value ?? '').replace(/&(?:amp|apos|gt|lt|quot|#039);/g, (entity) => HTML_ENTITIES[entity]);
+  return String(value ?? "").replace(
+    /&(?:amp|apos|gt|lt|quot|#039);/g,
+    (entity) => HTML_ENTITIES[entity],
+  );
 }
 
 export function shuffle(items, random = Math.random) {

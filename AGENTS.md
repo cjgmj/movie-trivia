@@ -1,0 +1,45 @@
+# AGENTS.md
+
+## Project
+
+MovieTrivia: static cinema trivia game for GitHub Pages. Vanilla HTML, CSS, and JavaScript ES modules. No build step, npm, or dependencies.
+
+## Commands
+
+- Run tests: `node --test` (Node built-in runner; tests use `.mjs`)
+- Check one JavaScript file: `node --check js/<file>.js`
+- Validate movie data: `node -e "const d=require('fs').readFileSync('data/movies.json','utf8'); const m=JSON.parse(d); console.log(m.length, new Set(m.map(x=>x.title)).size===m.length)"`
+- Node may print `MODULE_TYPELESS_PACKAGE_JSON`; expected because repo intentionally has no `package.json`.
+
+## Architecture
+
+- Entry point: `index.html`, which loads `js/main.js` as an ES module.
+- `api.js`: Open Trivia DB and movie data fetching.
+- `questions.js`: mixed question generation and offline movie fallback.
+- `game.js`: `createGame()` factory, game state, answer validation, timer. State includes `userAnswers[]` array for summary screen.
+- `ui.js`: `createUI()` factory and DOM rendering.
+- `utils.js`: shared helpers.
+- `data/movies.json`: 260 unique emoji movie records. `MOVIE_FALLBACK` in `questions.js` supports offline play.
+- Open Trivia DB category 11 provides English questions; no API key required. `lang=es` does not provide Spanish content.
+- CSS variables use descriptive names: `--bg-deep`, `--bg-medium`, `--accent-primary`, `--accent-bright`, `--accent-gold`, `--text-primary`, `--text-muted`, `--border-subtle`.
+
+## Gotchas
+
+- Timeout sets game status to `time-up`; `nextQuestion()` must reset state to `playing`. Regression covered by `tests/game-timeout.test.mjs`.
+- Preserve emoji accessibility: prompt uses `role="img"` and a useful `aria-label`.
+- Deployment stages only `index.html`, `css/`, `js/`, `data/`, and `assets/` into `site/` before `upload-pages-artifact`. Update `.github/workflows/deploy.yml` when adding deployable files.
+- Keep movie identities unique. Data and fallback tests validate uniqueness and exact supported counts: 5, 10, and 20.
+- Summary cards use `.breakdown-card.is-correct` (green) / `.is-wrong` (red) classes.
+- True/False questions keep fixed option order `['True', 'False']` (no shuffle).
+
+## Code Style
+
+- Run Prettier on **every file creation/modification** before committing:
+  ```bash
+  npx prettier --write <file>
+  ```
+- Verify formatting:
+  ```bash
+  npx prettier --check "js/**/*.js" "css/**/*.css" "index.html" "tests/**/*.mjs" AGENTS.md
+  ```
+- Default Prettier config (no `.prettierrc` needed).

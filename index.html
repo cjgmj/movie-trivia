@@ -1,12 +1,15 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="MovieTrivia is a fast, playful cinema emoji quiz.">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="MovieTrivia is a fast, playful cinema emoji quiz."
+    />
     <title>MovieTrivia | Lights, Camera, Guess!</title>
-    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/styles.css" />
   </head>
   <body>
     <div class="site-shell">
@@ -15,73 +18,199 @@
           <span class="brand-mark" aria-hidden="true">✦</span>
           <span><strong>Movie</strong>Trivia</span>
         </a>
-        <span class="header-ticket" aria-hidden="true">EST. 2026</span>
+        <div class="header-tools">
+          <span class="header-ticket" aria-hidden="true">EST. 2026</span>
+          <button
+            class="theme-toggle"
+            id="theme-toggle"
+            type="button"
+            aria-pressed="false"
+            aria-label="Switch to light theme"
+          >
+            <span class="theme-toggle-icon theme-toggle-sun" aria-hidden="true"
+              >☀</span
+            >
+            <span class="theme-toggle-icon theme-toggle-moon" aria-hidden="true"
+              >☾</span
+            >
+          </button>
+        </div>
       </header>
 
       <main>
-        <section class="screen screen-start" id="start-screen" aria-labelledby="welcome-title">
-          <div class="spotlight" aria-hidden="true"></div>
-          <div class="eyebrow"><span></span> The house lights are dimming</div>
-          <h1 id="welcome-title">Lights, camera,<br><em>guess!</em></h1>
-          <p class="lead">Put your movie memory to the test. Decode the emojis, beat the clock, and take your seat in the hall of fame.</p>
-
-          <form class="setup-card" id="setup-form">
-            <fieldset class="setup-section">
-              <legend class="section-label">01 <span>Choose your difficulty</span></legend>
-              <div class="option-grid option-grid-three">
-                <label class="option-card">
-                  <input type="radio" name="difficulty" value="easy" checked>
-                  <span class="option-content"><b>Easy</b><small>15 sec / question</small></span>
-                  <span class="option-check" aria-hidden="true">✓</span>
-                </label>
-                <label class="option-card">
-                  <input type="radio" name="difficulty" value="medium">
-                  <span class="option-content"><b>Medium</b><small>12 sec / question</small></span>
-                  <span class="option-check" aria-hidden="true">✓</span>
-                </label>
-                <label class="option-card">
-                  <input type="radio" name="difficulty" value="hard">
-                  <span class="option-content"><b>Hard</b><small>10 sec / question</small></span>
-                  <span class="option-check" aria-hidden="true">✓</span>
-                </label>
+        <div class="spotlight" aria-hidden="true"></div>
+        <section
+          class="screen screen-start"
+          id="start-screen"
+          aria-labelledby="welcome-title"
+        >
+          <div class="start-layout">
+            <div class="start-intro">
+              <div class="eyebrow">
+                <span></span> The house lights are dimming
               </div>
-            </fieldset>
-            <fieldset class="setup-section">
-              <legend class="section-label">02 <span>Pick your screening</span></legend>
-              <div class="option-grid option-grid-three">
-                <label class="option-card compact"><input type="radio" name="count" value="5" checked><span class="option-content"><b>Quickie</b><small>5 questions</small></span><span class="option-check" aria-hidden="true">✓</span></label>
-                <label class="option-card compact"><input type="radio" name="count" value="10"><span class="option-content"><b>Feature</b><small>10 questions</small></span><span class="option-check" aria-hidden="true">✓</span></label>
-                <label class="option-card compact"><input type="radio" name="count" value="20"><span class="option-content"><b>Marathon</b><small>20 questions</small></span><span class="option-check" aria-hidden="true">✓</span></label>
-              </div>
-            </fieldset>
-            <button class="primary-button" type="submit">Start the show <span aria-hidden="true">→</span></button>
-          </form>
-        </section>
+              <h1 id="welcome-title">Lights, camera,<br /><em>guess!</em></h1>
+              <p class="lead">
+                Put your movie memory to the test. Decode the emojis, beat the
+                clock, and take your seat in the hall of fame.
+              </p>
+            </div>
 
-        <section class="screen screen-game" id="game-screen" aria-labelledby="question-title" hidden>
-          <div class="game-topline"><span id="round-label">ROUND 01 / 05</span><span class="timer" id="timer" role="timer" aria-live="polite">00:15</span></div>
-          <div class="progress-track" aria-hidden="true"><span id="progress-bar"></span></div>
-          <div class="question-card">
-            <span class="question-kicker" id="question-kicker">Name that movie</span>
-            <div class="emoji-prompt" id="emoji-prompt" role="img"></div>
-            <p class="question-copy" id="question-copy"></p>
-            <h2 id="question-title" tabindex="-1">Which movie is hiding behind these clues?</h2>
-            <div class="answer-grid" id="answer-grid" role="group" aria-label="Answer choices"></div>
-            <p class="answer-feedback" id="answer-feedback" aria-live="assertive"></p>
+            <form class="setup-card" id="setup-form">
+              <fieldset class="setup-section">
+                <legend class="section-label">
+                  01 <span>Choose your difficulty</span>
+                </legend>
+                <div class="option-grid option-grid-three">
+                  <label class="option-card">
+                    <input
+                      type="radio"
+                      name="difficulty"
+                      value="easy"
+                      checked
+                    />
+                    <span class="option-content"
+                      ><b>Easy</b><small>15 sec / question</small></span
+                    >
+                    <span class="option-check" aria-hidden="true">✓</span>
+                  </label>
+                  <label class="option-card">
+                    <input type="radio" name="difficulty" value="medium" />
+                    <span class="option-content"
+                      ><b>Medium</b><small>12 sec / question</small></span
+                    >
+                    <span class="option-check" aria-hidden="true">✓</span>
+                  </label>
+                  <label class="option-card">
+                    <input type="radio" name="difficulty" value="hard" />
+                    <span class="option-content"
+                      ><b>Hard</b><small>10 sec / question</small></span
+                    >
+                    <span class="option-check" aria-hidden="true">✓</span>
+                  </label>
+                </div>
+              </fieldset>
+              <fieldset class="setup-section">
+                <legend class="section-label">
+                  02 <span>Pick your screening</span>
+                </legend>
+                <div class="option-grid option-grid-three">
+                  <label class="option-card compact"
+                    ><input type="radio" name="count" value="5" checked /><span
+                      class="option-content"
+                      ><b>Quickie</b><small>5 questions</small></span
+                    ><span class="option-check" aria-hidden="true"
+                      >✓</span
+                    ></label
+                  >
+                  <label class="option-card compact"
+                    ><input type="radio" name="count" value="10" /><span
+                      class="option-content"
+                      ><b>Feature</b><small>10 questions</small></span
+                    ><span class="option-check" aria-hidden="true"
+                      >✓</span
+                    ></label
+                  >
+                  <label class="option-card compact"
+                    ><input type="radio" name="count" value="20" /><span
+                      class="option-content"
+                      ><b>Marathon</b><small>20 questions</small></span
+                    ><span class="option-check" aria-hidden="true"
+                      >✓</span
+                    ></label
+                  >
+                </div>
+              </fieldset>
+              <button class="primary-button" type="submit">
+                Start the show <span aria-hidden="true">→</span>
+              </button>
+            </form>
           </div>
         </section>
 
-        <section class="screen screen-summary" id="summary-screen" aria-labelledby="summary-title" hidden>
-          <div class="eyebrow"><span></span> Credits roll</div>
-          <h2 id="summary-title" tabindex="-1">What a <em>performance.</em></h2>
-          <div class="score-card"><span class="score-label">Your final score</span><strong id="score-value"></strong><span class="score-stars" id="score-stars" aria-label="Score rating"></span></div>
-          <p class="summary-copy" id="summary-copy"></p>
-          <div class="summary-breakdown" id="summary-breakdown"></div>
-          <div class="summary-actions"><button class="primary-button" id="replay-button" type="button">Play again <span aria-hidden="true">↗</span></button><button class="secondary-button" id="settings-button" type="button">Change settings</button></div>
+        <section
+          class="screen screen-game"
+          id="game-screen"
+          aria-labelledby="question-title"
+          hidden
+        >
+          <div class="game-topline">
+            <span id="round-label">ROUND 01 / 05</span
+            ><span class="timer" id="timer" role="timer" aria-live="polite"
+              >00:15</span
+            >
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <span id="progress-bar"></span>
+          </div>
+          <div class="question-card">
+            <span class="question-kicker" id="question-kicker"
+              >Name that movie</span
+            >
+            <div class="emoji-prompt" id="emoji-prompt" role="img"></div>
+            <p class="question-copy" id="question-copy"></p>
+            <h2 id="question-title" tabindex="-1">
+              Which movie is hiding behind these clues?
+            </h2>
+            <div
+              class="answer-grid"
+              id="answer-grid"
+              role="group"
+              aria-label="Answer choices"
+            ></div>
+            <p
+              class="answer-feedback"
+              id="answer-feedback"
+              aria-live="assertive"
+            ></p>
+          </div>
+        </section>
+
+        <section
+          class="screen screen-summary"
+          id="summary-screen"
+          aria-labelledby="summary-title"
+          hidden
+        >
+          <div class="summary-layout">
+            <div class="summary-intro">
+              <div class="eyebrow"><span></span> Credits roll</div>
+              <h2 id="summary-title" tabindex="-1">
+                What a <em>performance.</em>
+              </h2>
+              <div class="score-card">
+                <span class="score-label">Your final score</span
+                ><strong id="score-value"></strong
+                ><span
+                  class="score-stars"
+                  id="score-stars"
+                  aria-label="Score rating"
+                ></span>
+              </div>
+              <p class="summary-copy" id="summary-copy"></p>
+            </div>
+            <div class="summary-details">
+              <div class="summary-breakdown" id="summary-breakdown"></div>
+              <div class="summary-actions">
+                <button class="primary-button" id="replay-button" type="button">
+                  Play again <span aria-hidden="true">↗</span></button
+                ><button
+                  class="secondary-button"
+                  id="settings-button"
+                  type="button"
+                >
+                  Change settings
+                </button>
+              </div>
+            </div>
+          </div>
         </section>
       </main>
 
-      <footer class="site-footer"><span>MovieTrivia</span><span>Made for movie people</span><span aria-hidden="true">✦</span></footer>
+      <footer class="site-footer">
+        <span>MovieTrivia</span><span>Made for movie people</span
+        ><span aria-hidden="true">✦</span>
+      </footer>
     </div>
     <script type="module" src="js/main.js"></script>
   </body>
