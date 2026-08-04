@@ -26,8 +26,8 @@
           <p class="lead">Put your movie memory to the test. Decode the emojis, beat the clock, and take your seat in the hall of fame.</p>
 
           <form class="setup-card" action="#game" method="get">
-            <div class="setup-section">
-              <div class="section-label">01 <span>Choose your difficulty</span></div>
+            <fieldset class="setup-section">
+              <legend class="section-label">01 <span>Choose your difficulty</span></legend>
               <div class="option-grid option-grid-three">
                 <label class="option-card">
                   <input type="radio" name="difficulty" value="easy" checked>
@@ -45,15 +45,15 @@
                   <span class="option-check" aria-hidden="true">✓</span>
                 </label>
               </div>
-            </div>
-            <div class="setup-section">
-              <div class="section-label">02 <span>Pick your screening</span></div>
+            </fieldset>
+            <fieldset class="setup-section">
+              <legend class="section-label">02 <span>Pick your screening</span></legend>
               <div class="option-grid option-grid-three">
                 <label class="option-card compact"><input type="radio" name="count" value="5" checked><span class="option-content"><b>Quickie</b><small>5 questions</small></span><span class="option-check" aria-hidden="true">✓</span></label>
                 <label class="option-card compact"><input type="radio" name="count" value="10"><span class="option-content"><b>Feature</b><small>10 questions</small></span><span class="option-check" aria-hidden="true">✓</span></label>
                 <label class="option-card compact"><input type="radio" name="count" value="20"><span class="option-content"><b>Marathon</b><small>20 questions</small></span><span class="option-check" aria-hidden="true">✓</span></label>
               </div>
-            </div>
+            </fieldset>
             <button class="primary-button" type="submit">Start the show <span aria-hidden="true">→</span></button>
           </form>
         </section>
@@ -63,7 +63,7 @@
           <div class="progress-track"><span style="width: 20%"></span></div>
           <div class="question-card">
             <span class="question-kicker">Name that movie</span>
-            <div class="emoji-prompt" aria-label="Movie emoji clue">🦁 👑</div>
+            <div class="emoji-prompt">🦁 👑</div>
             <h2 id="question-title">Which movie is hiding behind these clues?</h2>
             <div class="answer-grid"><button type="button">The Lion King</button><button type="button">Gladiator</button><button type="button">The Jungle Book</button><button type="button">Black Panther</button></div>
           </div>
