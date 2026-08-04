@@ -24,7 +24,7 @@ export class Game {
     if (this.state.status !== 'playing' || this.state.answered) return false;
     const question = this.getCurrentQuestion();
     this.state.answered = true;
-    const correct = question && answer === question.correctAnswer;
+    const correct = Boolean(question && answer === question.correctAnswer);
     if (correct) this.state.score += 1;
     this.clearTimer();
     return correct;

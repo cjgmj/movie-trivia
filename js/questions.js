@@ -5,12 +5,13 @@ const DIFFICULTIES = new Set(['easy', 'medium', 'hard']);
 
 function makeQuestion(type, question, options, correctAnswer, difficulty, random) {
   const cleanOptions = unique(options.map(decodeHtmlEntities));
-  if (!cleanOptions.includes(correctAnswer) || cleanOptions.length < 2) return null;
+  const cleanCorrectAnswer = decodeHtmlEntities(correctAnswer);
+  if (!cleanOptions.includes(cleanCorrectAnswer) || cleanOptions.length < 2) return null;
   return {
     type,
     question: decodeHtmlEntities(question),
     options: shuffle(cleanOptions, random),
-    correctAnswer: decodeHtmlEntities(correctAnswer),
+    correctAnswer: cleanCorrectAnswer,
     difficulty
   };
 }
@@ -22,6 +23,10 @@ function fromTrivia(item, requestedType, difficulty, random) {
     ? ['True', 'False']
     : [correctAnswer, ...(item.incorrect_answers || [])];
   return makeQuestion(type, item.question, options, correctAnswer, difficulty, random);
+}
+
+function questionKey(question) {
+  return `${question.type}|${question.question}`;
 }
 
 function fromMovie(movie, movies, difficulty, random) {
@@ -41,29 +46,50 @@ function fromMovie(movie, movies, difficulty, random) {
 export function createQuestions({ triviaQuestions = [], movies = [], count = 5, difficulty = 'easy', random = Math.random } = {}) {
   const safeDifficulty = DIFFICULTIES.has(difficulty) ? difficulty : 'easy';
   const requestedCount = [5, 10, 20].includes(Number(count)) ? Number(count) : 5;
-  const sources = [];
   const trivia = triviaQuestions.filter((item) => item && item.question && item.correct_answer);
   const multipleTrivia = trivia.filter((item) => item.type !== 'boolean');
-  const booleanTrivia = trivia.filter((item) => item.type === 'boolean' && ['True', 'False'].includes(item.correct_answer));
-  const localMovies = movies.filter((movie) => movie && movie.title && movie.emojis);
-  const targetTypes = QUESTION_TYPES;
-
-  for (let index = 0; index < requestedCount; index += 1) {
-    const type = targetTypes[index % targetTypes.length];
-    let question = null;
-    if (type === 'multiple' && multipleTrivia.length) {
-      const item = multipleTrivia[index % multipleTrivia.length];
-      question = fromTrivia(item, 'multiple', safeDifficulty, random);
-    } else if (type === 'true-false' && booleanTrivia.length) {
-      const item = booleanTrivia[index % booleanTrivia.length];
-      question = fromTrivia(item, 'true-false', safeDifficulty, random);
-    } else if (localMovies.length) {
-      question = fromMovie(localMovies[index % localMovies.length], localMovies, safeDifficulty, random);
+  const booleanTrivia = trivia.filter((item) => item.type === 'boolean' && ['True', 'False'].includes(decodeHtmlEntities(item.correct_answer)));
+  const localMovies = [];
+  const seenMovies = new Set();
+  for (const movie of shuffle(movies.filter((item) => item && item.title && item.emojis), random)) {
+    const identity = `${movie.title}|${movie.emojis}`;
+    if (!seenMovies.has(identity)) {
+      seenMovies.add(identity);
+      localMovies.push(movie);
     }
-    if (question) sources.push(question);
   }
 
-  return shuffle(sources, random).slice(0, requestedCount);
+  const pools = {
+    multiple: multipleTrivia.map((item) => fromTrivia(item, 'multiple', safeDifficulty, random)),
+    'true-false': booleanTrivia.map((item) => fromTrivia(item, 'true-false', safeDifficulty, random)),
+    emoji: localMovies.map((movie) => fromMovie(movie, localMovies, safeDifficulty, random))
+  };
+  const usedKeys = new Set();
+  for (const type of QUESTION_TYPES) {
+    pools[type] = pools[type].filter((question) => {
+      if (!question) return false;
+      const key = questionKey(question);
+      if (usedKeys.has(key)) return false;
+      usedKeys.add(key);
+      return true;
+    });
+  }
+
+  const selected = [];
+  while (selected.length < requestedCount) {
+    let added = false;
+    for (const type of QUESTION_TYPES) {
+      const question = pools[type].shift();
+      if (question) {
+        selected.push(question);
+        added = true;
+        if (selected.length === requestedCount) break;
+      }
+    }
+    if (!added) break;
+  }
+
+  return shuffle(selected, random);
 }
 
 export { DIFFICULTIES, QUESTION_TYPES };

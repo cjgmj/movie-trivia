@@ -1,3 +1,5 @@
+import { decodeHtmlEntities } from './utils.js';
+
 const TRIVIA_URL = 'https://opentdb.com/api.php?amount=50&category=11';
 const MOVIES_URL = './data/movies.json';
 
@@ -7,13 +9,25 @@ async function readJson(url, fetchImpl) {
   return response.json();
 }
 
+function decodeTriviaQuestions(questions) {
+  return questions.map((question) => ({
+    ...question,
+    question: decodeHtmlEntities(question.question),
+    correct_answer: decodeHtmlEntities(question.correct_answer),
+    incorrect_answers: (question.incorrect_answers || []).map(decodeHtmlEntities)
+  }));
+}
+
 export async function fetchTriviaQuestions({ fetchImpl = globalThis.fetch, fallback = [] } = {}) {
-  if (typeof fetchImpl !== 'function') return fallback;
+  const fallbackQuestions = Array.isArray(fallback) ? decodeTriviaQuestions(fallback) : [];
+  if (typeof fetchImpl !== 'function') return fallbackQuestions;
   try {
     const payload = await readJson(TRIVIA_URL, fetchImpl);
-    return payload.response_code === 0 && Array.isArray(payload.results) ? payload.results : fallback;
+    return payload.response_code === 0 && Array.isArray(payload.results)
+      ? decodeTriviaQuestions(payload.results)
+      : fallbackQuestions;
   } catch {
-    return fallback;
+    return fallbackQuestions;
   }
 }
 
