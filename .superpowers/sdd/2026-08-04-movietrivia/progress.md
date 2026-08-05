@@ -25,3 +25,4 @@ Task 19: complete (consolidated footer rules, removed margin-top, fixed mobile s
 Task 20: complete (increased screen bottom padding to 56px, added 768px/640px breakpoints, fixed mobile summary max-height, updated tests; 23/23 tests pass)
 Task 21: complete (exact footer clearance 72px, mobile footer text readable, card scroll only when needed, mobile single-scroll; 23/23 tests pass)
 Task 22: complete (removed card scrollbar gutter, added safe-area-inset-bottom for Android gesture bar, fixed nested calc regex in tests; 23/23 tests pass)
+Task 23: complete (added viewport-fit=cover, moved desktop summary padding to screen-summary, mobile safe-area works; 23/23 tests pass)

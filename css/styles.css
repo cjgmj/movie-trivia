@@ -912,6 +912,16 @@ main > .spotlight {
   overflow-y: auto;
   text-align: left;
 }
+@media (min-width: 769px) {
+  .screen-summary {
+    padding-bottom: 72px;
+  }
+}
+@media (max-width: 768px) {
+  .screen-summary {
+    padding-bottom: 0;
+  }
+}
 .screen-summary .eyebrow {
   justify-content: flex-start;
 }
