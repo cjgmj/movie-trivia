@@ -19,3 +19,4 @@ Task 13: complete (summary layout grows beyond viewport instead of clipping left
 Task 14: complete (defined summary grid height so breakdown percentage sizing resolves and internal card scroll stays independent when intro fits)
 Task 15: complete (increased screen bottom padding to separate scrolled content from footer)
 Task 16: complete (summary switched to flex columns for independent card scroll and general short-viewport scrolling)
+Task 17: complete (fixed mobile summary: footer now visible and content scrollable; prevented unnecessary desktop scroll when content fits viewport)

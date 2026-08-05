@@ -614,6 +614,8 @@ body {
 main {
   overflow: hidden;
   width: min(1120px, calc(100% - 48px));
+  flex: 1 1 auto;
+  min-height: 0;
 }
 .screen {
   min-height: 0;
@@ -656,7 +658,7 @@ main {
   height: 100%;
 }
 .screen-game .question-card {
-  max-height: calc(100% - 90px);
+  max-height: calc(100vh - 220px);
   overflow-y: auto;
   padding-right: 12px;
 }
@@ -737,7 +739,14 @@ main {
     line-height: 1.35;
   }
   .site-footer {
-    display: none;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .site-footer span:nth-child(2) {
+    order: 3;
+    width: 100%;
   }
 }
 @media (max-height: 700px) {
@@ -964,9 +973,8 @@ main > .spotlight {
   .summary-layout {
     flex-direction: column;
     gap: 20px;
-    height: auto;
-    min-height: auto;
-    overflow: visible;
+    height: 100%;
+    min-height: 100%;
   }
   .summary-details {
     width: 100%;
@@ -983,8 +991,8 @@ main > .spotlight {
     justify-content: center;
   }
   .screen-summary {
-    height: auto;
-    overflow: visible;
+    height: 100%;
+    overflow-y: auto;
     text-align: center;
   }
   .summary-intro h2 {

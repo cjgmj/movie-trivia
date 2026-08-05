@@ -32,7 +32,7 @@ MovieTrivia: static cinema trivia game for GitHub Pages. Vanilla HTML, CSS, and 
 - Keep movie identities unique. Data and fallback tests validate uniqueness and exact supported counts: 5, 10, and 20.
 - Summary cards use `.breakdown-card.is-correct` (green) / `.is-wrong` (red) classes.
 - True/False questions keep fixed option order `['True', 'False']` (no shuffle).
-- `.screen` owns vertical overflow; its scrollbar uses theme colors and right padding to separate it from content. Screens keep `48px` bottom padding so scrolled content stays clear of footer. Desktop summary uses flex columns: `.summary-details` scrolls breakdown cards internally only when needed (`scrollbar-gutter: auto`), while `.screen-summary` can scroll general content on short viewports; mobile summary flows naturally.
+- `.screen` owns vertical overflow; its scrollbar uses theme colors and right padding to separate it from content. Screens keep `48px` bottom padding so scrolled content stays clear of footer. Desktop summary uses flex columns: `.summary-details` scrolls breakdown cards internally only when needed (`scrollbar-gutter: auto`), while `.screen-summary` can scroll general content on short viewports; mobile summary uses fixed header/footer with scrolling content area.
 - Light theme status colors use darker green/red variants for contrast. Functional light-theme labels use `--text-muted` or `--text-primary`; decorative gold headings use `#a46b0a`.
 
 ## Code Style
