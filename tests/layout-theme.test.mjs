@@ -31,6 +31,30 @@ test("app layout fits viewport without forcing document scroll", () => {
   assert.match(cssSource, /body\s*\{[^}]*overflow:\s*hidden/s);
 });
 
+test("screens scroll when content exceeds viewport", () => {
+  assert.match(cssSource, /\.screen\s*\{[^}]*overflow-y:\s*auto/s);
+  assert.match(cssSource, /\.screen\s*\{[^}]*scrollbar-width:\s*thin/s);
+  assert.match(cssSource, /\.screen\s*\{[^}]*scrollbar-gutter:\s*stable/s);
+  assert.match(cssSource, /\.screen::-[\w-]+scrollbar\s*\{[^}]*width:\s*6px/s);
+  assert.doesNotMatch(cssSource, /\.screen\s*\{[^}]*overflow:\s*hidden/s);
+  assert.doesNotMatch(
+    cssSource,
+    /\.setup-card\s*\{\s*padding:\s*24px;\s*background:\s*var\(--surface-card\);\s*\}/s,
+  );
+  assert.equal((cssSource.match(/\.setup-card\s*\{/g) || []).length, 5);
+});
+
+test("scrollable screens keep content clear of the footer", () => {
+  assert.match(
+    cssSource,
+    /\.screen\s*\{[^}]*padding:\s*24px\s+12px\s+48px\s+0/s,
+  );
+  assert.match(
+    cssSource,
+    /@media \(max-width:\s*768px\)[\s\S]*?\.screen\s*\{[^}]*padding:\s*16px\s+12px\s+48px\s+0/s,
+  );
+});
+
 test("start screen uses side-by-side intro and setup layout", () => {
   assert.match(indexSource, /class="start-layout"/);
   assert.match(indexSource, /class="start-intro"/);
@@ -74,9 +98,9 @@ test("theme toggle is exposed and light theme represents lit cinema", () => {
   assert.match(mainSource, /catch/);
   assert.match(
     cssSource,
-    /\[data-theme="light"\][^{]*\{[^}]*--bg-deep:\s*#fff0eb/s,
+    /\[data-theme="light"\][^{]*\{[^}]*--bg-deep:\s*#fceae3/s,
   );
-  assert.match(cssSource, /\[data-theme="light"\] \.site-shell[^}]*#fff0eb/s);
+  assert.match(cssSource, /\[data-theme="light"\] \.site-shell[^}]*#d49098/s);
 });
 
 test("question prompts use large question text and small instruction text", () => {
@@ -94,25 +118,50 @@ test("summary screen has responsive two-column structure", () => {
   assert.match(indexSource, /class="summary-layout"/);
   assert.match(indexSource, /class="summary-intro"/);
   assert.match(indexSource, /class="summary-details"/);
+  assert.match(cssSource, /\.summary-layout\s*\{[^}]*display:\s*flex/s);
+  assert.match(cssSource, /\.summary-intro\s*\{[^}]*flex:\s*1 1 auto/s);
   assert.match(
     cssSource,
-    /\.summary-layout\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\)\s+minmax\(320px, 420px\)/s,
+    /\.summary-details\s*\{[^}]*flex:\s*0 0 auto[^}]*width:\s*clamp\(320px, 40%, 420px\)/s,
   );
   assert.match(
     cssSource,
-    /@media \(max-width:\s*768px\)[\s\S]*\.summary-layout/,
+    /@media \(max-width:\s*768px\)[\s\S]*\.summary-layout\s*\{[^}]*flex-direction:\s*column/,
   );
-  assert.doesNotMatch(
+  assert.match(
     cssSource,
-    /\.summary-breakdown\s*\{[^}]*flex:\s*1[^}]*overflow-y:\s*auto/s,
-  );
-  assert.doesNotMatch(
-    cssSource,
-    /\.summary-details\s*\{[^}]*height:\s*100%[^}]*display:\s*flex[^}]*flex-direction:\s*column/s,
+    /@media \(max-width:\s*768px\)[\s\S]*\.summary-details\s*\{[^}]*width:\s*100%/,
   );
   assert.match(
     cssSource,
     /\.summary-breakdown\s*\{[^}]*scrollbar-width:\s*thin/s,
+  );
+  assert.match(cssSource, /\.screen-summary\s*\{[^}]*height:\s*100%/s);
+  assert.match(cssSource, /\.screen-summary\s*\{[^}]*overflow-y:\s*auto/s);
+  assert.doesNotMatch(
+    cssSource,
+    /\.screen-summary\s*\{[^}]*overflow:\s*hidden/s,
+  );
+  assert.match(cssSource, /\.summary-layout\s*\{[^}]*min-height:\s*100%/s);
+  assert.match(cssSource, /\.summary-layout\s*\{[^}]*\n\s*height:\s*100%/s);
+  assert.doesNotMatch(
+    cssSource,
+    /\.summary-layout\s*\{[^}]*overflow:\s*hidden/s,
+  );
+  assert.match(cssSource, /\.summary-details\s*\{[^}]*overflow-y:\s*auto/s);
+  assert.match(cssSource, /\.summary-details\s*\{[^}]*min-height:\s*0/s);
+  assert.match(cssSource, /\.summary-details\s*\{[^}]*padding-right:\s*12px/s);
+  assert.match(
+    cssSource,
+    /\.summary-details\s*\{[^}]*scrollbar-gutter:\s*auto/s,
+  );
+  assert.doesNotMatch(
+    cssSource,
+    /\.summary-details\s*\{[^}]*scrollbar-gutter:\s*stable/s,
+  );
+  assert.match(
+    cssSource,
+    /\.summary-details::-[\w-]+scrollbar[^\{]*\{[^}]*width:\s*6px/s,
   );
 });
 
@@ -143,12 +192,21 @@ test("light theme uses red cinema palette (no beige)", () => {
   );
   assert.match(
     cssSource,
-    /\[data-theme="light"\]\s*\{[^}]*--bg-deep:\s*#fff0eb/,
+    /\[data-theme="light"\]\s*\{[^}]*--bg-deep:\s*#fceae3/,
   );
   assert.match(
     cssSource,
-    /\[data-theme="light"\]\s*\{[^}]*--bg-medium:\s*#ffe4dc/,
+    /\[data-theme="light"\]\s*\{[^}]*--bg-medium:\s*#f3cfc5/,
   );
+  assert.match(
+    cssSource,
+    /\[data-theme="light"\]\s*\{[^}]*--accent-gold:\s*#c8942a/,
+  );
+  assert.match(
+    cssSource,
+    /\[data-theme="light"\]\s*\{[^}]*--surface-card:\s*rgba\(255, 237, 230, 0\.92\)/,
+  );
+  assert.match(cssSource, /\[data-theme="light"\] \.site-shell[^}]*#d49098/);
 });
 
 test("question text smaller than answer text", () => {
@@ -170,10 +228,10 @@ test("question text smaller than answer text", () => {
   );
 });
 
-test("light theme uses red palette (--accent-gold is red)", () => {
+test("light theme uses darker gold for contrast", () => {
   assert.match(
     cssSource,
-    /\[data-theme="light"\]\s*\{[^}]*--accent-gold:\s*#e8b85a/,
+    /\[data-theme="light"\]\s*\{[^}]*--accent-gold:\s*#c8942a/,
   );
   assert.doesNotMatch(
     cssSource,
@@ -181,11 +239,54 @@ test("light theme uses red palette (--accent-gold is red)", () => {
   );
   assert.match(
     cssSource,
-    /\[data-theme="light"\]\s*\{[^}]*--bg-deep:\s*#fff0eb/,
+    /\[data-theme="light"\]\s*\{[^}]*--bg-deep:\s*#fceae3/,
   );
   assert.match(
     cssSource,
-    /\[data-theme="light"\]\s*\{[^}]*--bg-medium:\s*#ffe4dc/,
+    /\[data-theme="light"\]\s*\{[^}]*--bg-medium:\s*#f3cfc5/,
+  );
+});
+
+test("light theme uses darker status colors with dark-theme hues", () => {
+  assert.match(
+    cssSource,
+    /\[data-theme="light"\] \.answer-grid button\.is-correct\s*\{[^}]*border-color:\s*#2a7d3d[^}]*color:\s*#1a6e30[^}]*background:\s*rgba\(42, 125, 61, 0\.22\)/s,
+  );
+  assert.match(
+    cssSource,
+    /\[data-theme="light"\] \.answer-feedback\.is-correct\s*\{[^}]*color:\s*#1a6e30/s,
+  );
+  assert.match(
+    cssSource,
+    /\[data-theme="light"\] \.breakdown-card\.is-correct\s*\{[^}]*border-color:\s*#2a7d3d[^}]*background:\s*rgba\(42, 125, 61, 0\.22\)/s,
+  );
+  assert.match(
+    cssSource,
+    /\[data-theme="light"\] \.breakdown-mark\.correct\s*\{[^}]*color:\s*#1a6e30/s,
+  );
+  assert.match(
+    cssSource,
+    /\[data-theme="light"\] \.answer-feedback\.is-wrong\s*\{[^}]*color:\s*#b71c1c/s,
+  );
+  assert.match(
+    cssSource,
+    /\[data-theme="light"\] \.breakdown-card\.is-wrong\s*\{[^}]*border-color:\s*#c0392b[^}]*background:\s*rgba\(192, 57, 43, 0\.22\)/s,
+  );
+  assert.match(
+    cssSource,
+    /\[data-theme="light"\] \.breakdown-mark\.wrong\s*\{[^}]*color:\s*#b71c1c/s,
+  );
+  assert.match(
+    cssSource,
+    /\[data-theme="light"\] \.primary-button[^{]*\{[^}]*color:\s*var\(--text-primary\)/s,
+  );
+  assert.match(
+    cssSource,
+    /\[data-theme="light"\] \.header-ticket,[\s\S]*color:\s*var\(--text-muted\)/s,
+  );
+  assert.match(
+    cssSource,
+    /\[data-theme="light"\] h1 em,[\s\S]*color:\s*#a46b0a/s,
   );
 });
 

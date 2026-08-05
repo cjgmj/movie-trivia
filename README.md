@@ -10,7 +10,12 @@ Static cinema trivia game for GitHub Pages.
 - **Three difficulties**: Easy (15s), Medium (12s), Hard (10s)
 - **Flexible length**: 5, 10, or 20 questions
 - **Offline fallback**: 260+ local emoji movie puzzles when API unavailable
-- **Theme toggle**: Dark cinema mode & light "lights on" mode
+- **Theme toggle**: Dark cinema mode & light red "lights on" mode
+- **Styled scrolling**: Theme-colored thin scrollbars with reserved content spacing
+- **Summary scrolling**: Desktop keeps score visible while breakdown cards scroll independently
+- **Short viewport support**: Summary actions remain reachable when viewport height is limited
+- **Flexible summary layout**: Flex columns preserve internal card scroll and grow instead of clipping intro controls on short screens
+- **Footer spacing**: Scrolled content keeps breathing room above the footer
 - **Responsive**: Works on mobile, tablet, desktop
 - **Summary screen**: Question-by-question breakdown with correct/incorrect marks
 

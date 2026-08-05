@@ -555,13 +555,10 @@ main {
 .screen {
   padding: 48px 0 56px;
 }
-.setup-card {
-  padding: 24px;
-  background: var(--surface-card);
-}
 .site-footer {
   flex: 0 0 auto;
   padding: 14px 0 18px;
+  margin-top: 18px;
 }
 [data-theme="light"] .site-shell {
   background: radial-gradient(
@@ -621,8 +618,26 @@ main {
 .screen {
   min-height: 0;
   height: 100%;
-  overflow: hidden;
-  padding: 24px 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent-gold) var(--surface-soft);
+  scrollbar-gutter: stable;
+  padding: 24px 12px 48px 0;
+}
+.screen::-webkit-scrollbar {
+  width: 6px;
+}
+.screen::-webkit-scrollbar-track {
+  background: var(--surface-soft);
+  border-radius: 3px;
+}
+.screen::-webkit-scrollbar-thumb {
+  background: var(--accent-gold);
+  border: 1.5px solid var(--surface-soft);
+  border-radius: 3px;
+}
+.screen::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-bright);
 }
 .screen-start {
   max-width: none;
@@ -664,7 +679,7 @@ main {
     margin: 16px auto 20px;
   }
   .screen {
-    padding: 16px 0;
+    padding: 16px 12px 48px 0;
   }
   .setup-card {
     width: 100%;
@@ -755,9 +770,6 @@ main {
     margin: 8px auto 10px;
     font-size: 0.78rem;
   }
-  .setup-card {
-    padding: 12px;
-  }
   .setup-section + .setup-section {
     margin-top: 8px;
   }
@@ -841,43 +853,61 @@ main > .spotlight {
   transform: translateY(-50%);
 }
 .summary-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(320px, 420px);
-  align-items: start;
+  display: flex;
   gap: clamp(32px, 6vw, 96px);
+  height: 100%;
+  min-height: 100%;
 }
 .summary-intro,
 .summary-details {
   min-width: 0;
 }
+.summary-intro {
+  flex: 1 1 auto;
+}
+.summary-details {
+  flex: 0 0 auto;
+  width: clamp(320px, 40%, 420px);
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 12px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent-gold) var(--surface-soft);
+  scrollbar-gutter: auto;
+}
 .summary-breakdown {
   scrollbar-width: thin;
   scrollbar-color: var(--accent-gold) var(--surface-soft);
 }
+.summary-details::-webkit-scrollbar,
 .summary-breakdown::-webkit-scrollbar {
   width: 6px;
 }
+.summary-details::-webkit-scrollbar-track,
 .summary-breakdown::-webkit-scrollbar-track {
   background: var(--surface-soft);
   border-radius: 3px;
 }
+.summary-details::-webkit-scrollbar-thumb,
 .summary-breakdown::-webkit-scrollbar-thumb {
   background: var(--accent-gold);
   border-radius: 3px;
   border: 1.5px solid var(--surface-soft);
 }
+.summary-details::-webkit-scrollbar-thumb:hover,
 .summary-breakdown::-webkit-scrollbar-thumb:hover {
   background: var(--accent-bright);
 }
 .screen-summary {
   max-width: none;
+  height: 100%;
+  overflow-y: auto;
   text-align: left;
 }
 .screen-summary .eyebrow {
   justify-content: flex-start;
 }
 .screen-summary .summary-breakdown {
-  flex: 1;
   min-width: 0;
 }
 .breakdown-card {
@@ -932,14 +962,16 @@ main > .spotlight {
 }
 @media (max-width: 768px) {
   .summary-layout {
-    grid-template-columns: 1fr;
+    flex-direction: column;
     gap: 20px;
     height: auto;
+    min-height: auto;
     overflow: visible;
   }
   .summary-details {
-    gap: 12px;
+    width: 100%;
     height: auto;
+    overflow-y: visible;
   }
   .summary-breakdown {
     overflow-y: visible;
@@ -951,6 +983,8 @@ main > .spotlight {
     justify-content: center;
   }
   .screen-summary {
+    height: auto;
+    overflow: visible;
     text-align: center;
   }
   .summary-intro h2 {
@@ -973,34 +1007,83 @@ main > .spotlight {
 }
 
 [data-theme="light"] {
-  --bg-deep: #fff0eb;
-  --bg-medium: #ffe4dc;
+  --bg-deep: #fceae3;
+  --bg-medium: #f3cfc5;
   --accent-primary: #8f1d28;
   --accent-bright: #c83b42;
-  --accent-gold: #e8b85a;
-  --text-primary: #1a0a0a;
-  --text-muted: #6b2a2a;
-  --border-subtle: rgba(143, 29, 40, 0.22);
-  --surface: rgba(255, 255, 255, 0.98);
-  --surface-card: rgba(255, 255, 255, 0.98);
-  --surface-soft: rgba(143, 29, 40, 0.08);
+  --accent-gold: #c8942a;
+  --text-primary: #2a0a12;
+  --text-muted: #7a3d45;
+  --border-subtle: rgba(143, 29, 40, 0.28);
+  --surface: rgba(255, 235, 228, 0.92);
+  --surface-card: rgba(255, 237, 230, 0.92);
+  --surface-soft: rgba(143, 29, 40, 0.06);
 }
 [data-theme="light"] .site-shell {
   background: radial-gradient(
     circle at 50% -20%,
-    #fff0eb 0,
+    #d49098 0,
     var(--bg-medium) 42%,
     var(--bg-deep) 100%
   );
 }
 [data-theme="light"] .spotlight {
-  background: radial-gradient(
-    ellipse,
-    rgba(143, 29, 40, 0.12),
-    transparent 68%
-  );
+  background: radial-gradient(ellipse, rgba(143, 29, 40, 0.1), transparent 68%);
 }
 [data-theme="light"] .option-card,
 [data-theme="light"] .answer-grid button {
   background: var(--surface-soft);
+}
+[data-theme="light"] .answer-grid button.is-correct {
+  border-color: #2a7d3d;
+  color: #1a6e30;
+  background: rgba(42, 125, 61, 0.22);
+}
+[data-theme="light"] .answer-feedback.is-correct {
+  color: #1a6e30;
+}
+[data-theme="light"] .breakdown-card.is-correct {
+  border-color: #2a7d3d;
+  background: rgba(42, 125, 61, 0.22);
+}
+[data-theme="light"] .breakdown-mark.correct {
+  color: #1a6e30;
+}
+[data-theme="light"] .answer-feedback.is-wrong {
+  color: #b71c1c;
+}
+[data-theme="light"] .breakdown-card.is-wrong {
+  border-color: #c0392b;
+  background: rgba(192, 57, 43, 0.22);
+}
+[data-theme="light"] .breakdown-mark.wrong {
+  color: #b71c1c;
+}
+[data-theme="light"] .primary-button,
+[data-theme="light"] .primary-button:hover {
+  color: var(--text-primary);
+}
+[data-theme="light"] .header-ticket,
+[data-theme="light"] .eyebrow,
+[data-theme="light"] .section-label,
+[data-theme="light"] .game-topline,
+[data-theme="light"] .question-kicker,
+[data-theme="light"] .score-label,
+[data-theme="light"] .summary-breakdown h3,
+[data-theme="light"] .timer {
+  color: var(--text-muted);
+}
+[data-theme="light"] .brand strong {
+  color: var(--text-primary);
+}
+[data-theme="light"] h1 em,
+[data-theme="light"] h2 em,
+[data-theme="light"] .score-stars {
+  color: #a46b0a;
+}
+[data-theme="light"] .answer-grid button:hover:not(:disabled),
+[data-theme="light"] .answer-grid button:focus-visible,
+[data-theme="light"] .secondary-button:hover,
+[data-theme="light"] .secondary-button:focus-visible {
+  color: var(--text-primary);
 }

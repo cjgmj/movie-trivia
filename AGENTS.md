@@ -22,6 +22,7 @@ MovieTrivia: static cinema trivia game for GitHub Pages. Vanilla HTML, CSS, and 
 - `data/movies.json`: 260 unique emoji movie records. `MOVIE_FALLBACK` in `questions.js` supports offline play.
 - Open Trivia DB category 11 provides English questions; no API key required. `lang=es` does not provide Spanish content.
 - CSS variables use descriptive names: `--bg-deep`, `--bg-medium`, `--accent-primary`, `--accent-bright`, `--accent-gold`, `--text-primary`, `--text-muted`, `--border-subtle`, `--surface`, `--surface-card`, `--surface-soft`.
+- Light theme keeps dark cinema palette structure with red-lit backgrounds (`--bg-deep: #fceae3`, `--bg-medium: #f3cfc5`) and darker gold `--accent-gold: #c8942a` for contrast.
 
 ## Gotchas
 
@@ -31,6 +32,8 @@ MovieTrivia: static cinema trivia game for GitHub Pages. Vanilla HTML, CSS, and 
 - Keep movie identities unique. Data and fallback tests validate uniqueness and exact supported counts: 5, 10, and 20.
 - Summary cards use `.breakdown-card.is-correct` (green) / `.is-wrong` (red) classes.
 - True/False questions keep fixed option order `['True', 'False']` (no shuffle).
+- `.screen` owns vertical overflow; its scrollbar uses theme colors and right padding to separate it from content. Screens keep `48px` bottom padding so scrolled content stays clear of footer. Desktop summary uses flex columns: `.summary-details` scrolls breakdown cards internally only when needed (`scrollbar-gutter: auto`), while `.screen-summary` can scroll general content on short viewports; mobile summary flows naturally.
+- Light theme status colors use darker green/red variants for contrast. Functional light-theme labels use `--text-muted` or `--text-primary`; decorative gold headings use `#a46b0a`.
 
 ## Code Style
 
