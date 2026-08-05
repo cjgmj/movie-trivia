@@ -30,3 +30,4 @@ Task 24: complete (fixed mobile summary scroll by changing overflow-y to auto, f
 Task 25: complete (footer safe-area-inset for Android gesture bar, moved summary clearance to screen-summary, updated tests; 23/23 tests pass)
 Task 26: complete (removed unnecessary desktop scroll with min-height, fixed mobile button-footer clearance with calc(100px + safe-area); 23/23 tests pass)
 Task 27: complete (restored desktop dual scroll with fixed heights, fixed mobile footer gesture bar overlap with calc(120px + safe-area); 23/23 tests pass)
+Task 28: complete (desktop footer margin-top 18px, mobile footer gesture bar clearance 28px base; 23/23 tests pass)
