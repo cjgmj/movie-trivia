@@ -21,3 +21,4 @@ Task 15: complete (increased screen bottom padding to separate scrolled content 
 Task 16: complete (summary switched to flex columns for independent card scroll and general short-viewport scrolling)
 Task 17: complete (fixed mobile summary: footer now visible and content scrollable; prevented unnecessary desktop scroll when content fits viewport)
 Task 18: complete (removed duplicate main/screen CSS rules causing mobile footer to be pushed off-screen; 23/23 tests pass)
+Task 19: complete (consolidated footer rules, removed margin-top, fixed mobile summary overflow, increased footer text size; 23/23 tests pass)
