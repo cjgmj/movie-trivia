@@ -10,7 +10,7 @@ async function readJson(url, fetchImpl) {
   return response.json();
 }
 
-function decodeTriviaQuestions(questions) {
+export function decodeTriviaQuestions(questions) {
   return questions.map((question) => ({
     ...question,
     question: decodeHtmlEntities(question.question),

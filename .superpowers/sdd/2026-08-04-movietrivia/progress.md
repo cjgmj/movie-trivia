@@ -31,3 +31,4 @@ Task 25: complete (footer safe-area-inset for Android gesture bar, moved summary
 Task 26: complete (removed unnecessary desktop scroll with min-height, fixed mobile button-footer clearance with calc(100px + safe-area); 23/23 tests pass)
 Task 27: complete (restored desktop dual scroll with fixed heights, fixed mobile footer gesture bar overlap with calc(120px + safe-area); 23/23 tests pass)
 Task 28: complete (desktop footer margin-top 18px, mobile footer gesture bar clearance 28px base; 23/23 tests pass)
+Task 29: complete (fixed HTML entity decoding bug in utils.js — handles ~100 named entities (e.g., &egrave;, &eacute;, &uuml;, &ntilde;), numeric decimal (&#nnn;), and hex (&#xhhhh;) references; Open Trivia DB accented characters now render correctly; added tests/decode-html-entities.test.mjs and tests/api-integration.test.mjs; 33/33 tests pass)
