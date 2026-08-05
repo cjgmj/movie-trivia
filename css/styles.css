@@ -495,7 +495,7 @@ h2 em {
     display: none;
   }
   .screen {
-    padding: 16px 12px 60px 0;
+    padding: 16px 12px 72px 0;
   }
   h1,
   h2 {
@@ -531,7 +531,9 @@ h2 em {
     flex-wrap: wrap;
     justify-content: center;
     text-align: center;
-    font-size: 0.65rem;
+    font-size: 0.85rem;
+    color: var(--text-primary);
+    min-height: 48px;
   }
   .site-footer span:nth-child(2) {
     order: 3;
@@ -540,7 +542,7 @@ h2 em {
 }
 @media (max-width: 768px) {
   .screen {
-    padding: 16px 12px 56px 0;
+    padding: 16px 12px 72px 0;
   }
 }
 .site-footer {
@@ -557,6 +559,7 @@ h2 em {
   font-size: 0.7rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
+  min-height: 48px;
 }
 .site-footer span:last-child {
   color: var(--accent-gold);
@@ -625,7 +628,7 @@ main {
   scrollbar-width: thin;
   scrollbar-color: var(--accent-gold) var(--surface-soft);
   scrollbar-gutter: stable;
-  padding: 24px 12px 56px 0;
+  padding: 24px 12px 72px 0;
 }
 .screen::-webkit-scrollbar {
   width: 6px;
@@ -745,7 +748,9 @@ main {
     align-items: center;
     flex-wrap: wrap;
     justify-content: center;
-    font-size: 0.7rem;
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    min-height: 48px;
   }
   .site-footer span:nth-child(2) {
     order: 3;
@@ -887,27 +892,19 @@ main > .spotlight {
   scrollbar-color: var(--accent-gold) var(--surface-soft);
   scrollbar-gutter: auto;
 }
-.summary-breakdown {
-  scrollbar-width: thin;
-  scrollbar-color: var(--accent-gold) var(--surface-soft);
-}
-.summary-details::-webkit-scrollbar,
-.summary-breakdown::-webkit-scrollbar {
+.summary-details::-webkit-scrollbar {
   width: 6px;
 }
-.summary-details::-webkit-scrollbar-track,
-.summary-breakdown::-webkit-scrollbar-track {
+.summary-details::-webkit-scrollbar-track {
   background: var(--surface-soft);
   border-radius: 3px;
 }
-.summary-details::-webkit-scrollbar-thumb,
-.summary-breakdown::-webkit-scrollbar-thumb {
+.summary-details::-webkit-scrollbar-thumb {
   background: var(--accent-gold);
   border-radius: 3px;
   border: 1.5px solid var(--surface-soft);
 }
-.summary-details::-webkit-scrollbar-thumb:hover,
-.summary-breakdown::-webkit-scrollbar-thumb:hover {
+.summary-details::-webkit-scrollbar-thumb:hover {
   background: var(--accent-bright);
 }
 .screen-summary {
@@ -995,7 +992,7 @@ main > .spotlight {
   .screen-summary {
     height: 100%;
     max-height: 100%;
-    overflow-y: auto;
+    overflow-y: visible;
     text-align: center;
   }
   .summary-intro h2 {

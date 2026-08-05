@@ -23,3 +23,4 @@ Task 17: complete (fixed mobile summary: footer now visible and content scrollab
 Task 18: complete (removed duplicate main/screen CSS rules causing mobile footer to be pushed off-screen; 23/23 tests pass)
 Task 19: complete (consolidated footer rules, removed margin-top, fixed mobile summary overflow, increased footer text size; 23/23 tests pass)
 Task 20: complete (increased screen bottom padding to 56px, added 768px/640px breakpoints, fixed mobile summary max-height, updated tests; 23/23 tests pass)
+Task 21: complete (exact footer clearance 72px, mobile footer text readable, card scroll only when needed, mobile single-scroll; 23/23 tests pass)
