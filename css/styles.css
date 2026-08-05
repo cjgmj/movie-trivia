@@ -495,7 +495,7 @@ h2 em {
     display: none;
   }
   .screen {
-    padding: 16px 12px 72px 0;
+    padding: 16px 12px calc(72px + env(safe-area-inset-bottom)) 0;
   }
   h1,
   h2 {
@@ -542,7 +542,7 @@ h2 em {
 }
 @media (max-width: 768px) {
   .screen {
-    padding: 16px 12px 72px 0;
+    padding: 16px 12px calc(72px + env(safe-area-inset-bottom)) 0;
   }
 }
 .site-footer {
@@ -890,7 +890,6 @@ main > .spotlight {
   padding-right: 12px;
   scrollbar-width: thin;
   scrollbar-color: var(--accent-gold) var(--surface-soft);
-  scrollbar-gutter: auto;
 }
 .summary-details::-webkit-scrollbar {
   width: 6px;
