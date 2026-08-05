@@ -47,11 +47,11 @@ test("screens scroll when content exceeds viewport", () => {
 test("scrollable screens keep content clear of the footer", () => {
   assert.match(
     cssSource,
-    /\.screen\s*\{[^}]*padding:\s*24px\s+12px\s+(?:72px|calc\(.*?\))\s+0/s,
+    /\.screen\s*\{[^}]*padding:\s*24px\s+12px\s+24px\s+0/s,
   );
   assert.match(
     cssSource,
-    /@media \(max-width:\s*768px\)\s*\{[\s\S]*?\.screen\s*\{[^}]*padding:\s*16px\s+12px\s+(?:72px|calc\(.*?\))\s+0/s,
+    /@media \(max-width:\s*768px\)\s*\{[\s\S]*?\.screen\s*\{[^}]*padding:\s*16px\s+12px\s+24px\s+0/s,
   );
 });
 
@@ -161,7 +161,7 @@ test("README documents npx serve and screen has no legacy large padding", () => 
   assert.match(readmeSource, /npx serve \./);
   assert.match(
     cssSource,
-    /\.screen[^{]*\{[^}]*padding:\s*24px\s+12px\s+(?:72px|calc\(.*?\))\s+0\s*;/,
+    /\.screen[^{]*\{[^}]*padding:\s*24px\s+12px\s+24px\s+0\s*;/,
   );
 });
 

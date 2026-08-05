@@ -27,3 +27,4 @@ Task 21: complete (exact footer clearance 72px, mobile footer text readable, car
 Task 22: complete (removed card scrollbar gutter, added safe-area-inset-bottom for Android gesture bar, fixed nested calc regex in tests; 23/23 tests pass)
 Task 23: complete (added viewport-fit=cover, moved desktop summary padding to screen-summary, mobile safe-area works; 23/23 tests pass)
 Task 24: complete (fixed mobile summary scroll by changing overflow-y to auto, footer now accessible and content scrollable; 23/23 tests pass)
+Task 25: complete (footer safe-area-inset for Android gesture bar, moved summary clearance to screen-summary, updated tests; 23/23 tests pass)
