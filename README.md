@@ -18,7 +18,7 @@ Static cinema trivia game for GitHub Pages.
 - **Footer spacing**: Scrolled content keeps breathing room above the footer
 - **Responsive**: Works on mobile, tablet, desktop
 - **Summary screen**: Question-by-question breakdown with correct/incorrect marks
-- **Accented character support**: Properly decodes HTML entities (e.g., `&eacute;` → `é`, `&uuml;` → `ü`) from Open Trivia DB
+- **HTML entity support**: Properly decodes punctuation and accented entities (e.g., `&quot;` → `"`, `&eacute;` → `é`, `&uuml;` → `ü`) from Open Trivia DB
 
 ## Run locally
 

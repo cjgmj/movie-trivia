@@ -32,3 +32,4 @@ Task 26: complete (removed unnecessary desktop scroll with min-height, fixed mob
 Task 27: complete (restored desktop dual scroll with fixed heights, fixed mobile footer gesture bar overlap with calc(120px + safe-area); 23/23 tests pass)
 Task 28: complete (desktop footer margin-top 18px, mobile footer gesture bar clearance 28px base; 23/23 tests pass)
 Task 29: complete (fixed HTML entity decoding bug in utils.js — handles ~100 named entities (e.g., &egrave;, &eacute;, &uuml;, &ntilde;), numeric decimal (&#nnn;), and hex (&#xhhhh;) references; Open Trivia DB accented characters now render correctly; added tests/decode-html-entities.test.mjs and tests/api-integration.test.mjs; 33/33 tests pass)
+Task 30: complete (fixed corrupted basic entity keys so `&amp;`, `&lt;`, `&gt;`, and `&quot;` decode correctly; strengthened regression coverage; updated project documentation)

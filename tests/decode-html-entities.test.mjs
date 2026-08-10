@@ -21,7 +21,7 @@ test("decodeHtmlEntities - numeric hex", () => {
 });
 
 test("decodeHtmlEntities - basic entities", () => {
-  const input = "& < > &apos; &#039; " + '"';
+  const input = "&amp; &lt; &gt; &apos; &#039; &quot;";
   const expected = "& < > ' ' \"";
   assert.equal(decodeHtmlEntities(input), expected);
 });
